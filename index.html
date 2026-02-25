@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarvestHub — Real Food. Real People. Real Local.</title>
+  <meta name="description" content="Florida's online farmers market. Buy directly from local farmers, homesteaders, and cottage food producers. Fresh, real, local — delivered to your door." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #2A5C1A;
+      --sage:    #7FA862;
+      --gold:    #E8961E;
+      --cream:   #FAF5E9;
+      --brown:   #3D2B1F;
+      --warm:    #8C7B6E;
+      --white:   #FFFFFF;
+      --border:  #E2D9C8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250, 245, 233, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-cta {
+      background: var(--green);
+      color: var(--white);
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: #1e4312; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f0e8d0 0%, var(--cream) 60%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(42,92,26,.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(232,150,30,.06) 0%, transparent 50%);
+    }
+    .hero-inner { position: relative; max-width: 720px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(42,92,26,.1);
+      border: 1px solid rgba(42,92,26,.2);
+      color: var(--green);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: .02em;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 7vw, 64px);
+      line-height: 1.15;
+      color: var(--brown);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 19px);
+      color: var(--warm);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .hero-buttons {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 4px 16px rgba(42,92,26,.25);
+    }
+    .btn-primary:hover { background: #1e4312; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(42,92,26,.3); }
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-secondary:hover { background: rgba(42,92,26,.06); }
+
+    .hero-stats {
+      display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green);
+      display: block;
+    }
+    .stat-label { font-size: 13px; color: var(--warm); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      background: rgba(42,92,26,.1);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      color: var(--brown);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--warm);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--white); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 52px;
+    }
+    .step {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--brown);
+    }
+    .step p { font-size: 15px; color: var(--warm); line-height: 1.7; }
+
+    /* ── SPLIT SECTIONS ── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    @media (max-width: 720px) { .split { grid-template-columns: 1fr; gap: 48px; } }
+
+    .split-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+    }
+    .split-card .card-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .split-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    .split-card p {
+      color: var(--warm);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--brown);
+    }
+    .feature-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── PRODUCTS SHOWCASE ── */
+    .products-bg { background: linear-gradient(180deg, var(--cream) 0%, #ede3cc 100%); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .product-tag {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brown);
+    }
+    .product-tag .tag-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+    .product-tag .tag-label { color: var(--warm); font-size: 11px; margin-top: 4px; font-weight: 400; }
+
+    /* ── VENDOR STORY ── */
+    .story-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 640px;
+      margin: 48px auto 0;
+      position: relative;
+    }
+    .story-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      color: var(--sage);
+      opacity: .4;
+      position: absolute;
+      top: 12px; left: 24px;
+      line-height: 1;
+    }
+    .story-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--brown);
+      margin-bottom: 20px;
+      padding-top: 20px;
+    }
+    .story-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .story-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .story-name { font-weight: 600; font-size: 14px; }
+    .story-meta { font-size: 13px; color: var(--warm); }
+
+    /* ── WAITLIST FORM ── */
+    .waitlist { background: var(--green); }
+    .waitlist .section-label { background: rgba(255,255,255,.15); color: var(--white); }
+    .waitlist .section-title { color: var(--white); }
+    .waitlist .section-sub { color: rgba(255,255,255,.75); }
+
+    .form-tabs {
+      display: flex; gap: 8px;
+      background: rgba(0,0,0,.2);
+      padding: 6px;
+      border-radius: 100px;
+      width: fit-content;
+      margin: 36px auto 0;
+    }
+    .form-tab {
+      padding: 10px 28px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+      background: transparent;
+      color: rgba(255,255,255,.7);
+    }
+    .form-tab.active {
+      background: var(--white);
+      color: var(--green);
+    }
+
+    .waitlist-form {
+      max-width: 480px;
+      margin: 28px auto 0;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .waitlist-form.visible { display: flex; }
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.1);
+      color: var(--white);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,.5); }
+    .form-input:focus { border-color: rgba(255,255,255,.5); }
+    .form-select {
+      appearance: none;
+      cursor: pointer;
+    }
+    .form-select option { background: var(--green); color: var(--white); }
+    .btn-submit {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 15px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: inherit;
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .btn-submit:hover { background: #d4831a; transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: 13px; color: rgba(255,255,255,.5); }
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 32px;
+      color: var(--white);
+    }
+    .success-msg .success-icon { font-size: 48px; margin-bottom: 16px; display: block; }
+    .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 10px; }
+    .success-msg p { color: rgba(255,255,255,.7); font-size: 15px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,.5);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--gold); }
+    footer p { font-size: 13px; line-height: 1.8; }
+    footer a { color: rgba(255,255,255,.6); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      section { padding: 60px 20px; }
+      .hero-stats { gap: 24px; }
+      .split-card { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Harvest<span>Hub</span></a>
+  <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      🌱 Florida-First · Launching Soon
+    </div>
+    <h1>
+      Your farmers market,<br/>
+      <em>online.</em>
+    </h1>
+    <p class="hero-sub">
+      Shop directly from local farmers, homesteaders, and cottage food producers. Real food from real people — delivered to your door or shipped statewide.
+    </p>
+    <div class="hero-buttons">
+      <a href="#waitlist" class="btn-primary" onclick="setTab('consumer')">Shop the Harvest</a>
+      <a href="#waitlist" class="btn-secondary" onclick="setTab('vendor')">Sell on HarvestHub</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Local producers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Middlemen</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">FL</span>
+        <span class="stat-label">Starting in Florida</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 0;">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Simple as a handshake</h2>
+      <p class="section-sub" style="margin: 0 auto;">No warehouses. No mystery supply chains. Just producers and people.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Producers list their goods</h3>
+        <p>Local farmers, homesteaders, and cottage food producers create their shop page — complete with their story, their process, and what's available this week.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>You shop and subscribe</h3>
+        <p>Browse your local area, buy one-off items, or subscribe to a curated Local Harvest Box delivered to your door every week or two.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Producers ship direct</h3>
+        <p>Orders go straight from the farm to you. No warehouse touchpoints. Shelf-stable goods ship statewide; fresh items deliver locally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S ON THE HUB -->
+<section class="products-bg">
+  <div class="container">
+    <span class="section-label">What's Available</span>
+    <h2 class="section-title">From field to doorstep</h2>
+    <p class="section-sub">Every product on HarvestHub comes from a real person with a real story.</p>
+    <div class="products-grid">
+      <div class="product-tag">
+        <span class="tag-icon">🍞</span>
+        Artisan Bread
+        <div class="tag-label">Baked fresh</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🍯</span>
+        Raw Honey
+        <div class="tag-label">Ships statewide</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🥚</span>
+        Farm Eggs
+        <div class="tag-label">Local delivery</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🫙</span>
+        Jams & Preserves
+        <div class="tag-label">Ships statewide</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🧀</span>
+        Specialty Cheese
+        <div class="tag-label">Local delivery</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🌿</span>
+        Fresh Herbs
+        <div class="tag-label">Local delivery</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🧴</span>
+        Balms & Soaps
+        <div class="tag-label">Ships statewide</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🍝</span>
+        Artisan Pasta
+        <div class="tag-label">Ships statewide</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🥩</span>
+        Farm Meat
+        <div class="tag-label">Local only</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🌶️</span>
+        Hot Sauce
+        <div class="tag-label">Ships statewide</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">🫚</span>
+        Cold-Press Oils
+        <div class="tag-label">Ships statewide</div>
+      </div>
+      <div class="product-tag">
+        <span class="tag-icon">📦</span>
+        Harvest Boxes
+        <div class="tag-label">Weekly subscription</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR VENDORS + FOR CONSUMERS -->
+<section style="background: var(--white);">
+  <div class="container">
+    <div class="split">
+      <!-- VENDORS -->
+      <div class="split-card">
+        <span class="card-icon">🌾</span>
+        <h3>For Producers</h3>
+        <p>You grow it, bake it, raise it. We handle the marketplace. No tech skills required.</p>
+        <ul class="feature-list">
+          <li>Your own storefront page with your story</li>
+          <li>Simple compliance — we screen for cottage food law so you don't have to guess</li>
+          <li>Content tools to market your products on social media</li>
+          <li>Get paid directly — no waiting, no net-30 terms</li>
+          <li>Manage your inventory in minutes, not hours</li>
+          <li>Join the subscription box rotation and get guaranteed weekly orders</li>
+        </ul>
+        <a href="#waitlist" class="btn-primary" style="display:inline-block; font-size:14px;" onclick="setTab('vendor')">Apply as a Vendor →</a>
+      </div>
+
+      <!-- CONSUMERS -->
+      <div class="split-card">
+        <span class="card-icon">🛒</span>
+        <h3>For Shoppers</h3>
+        <p>Stop wondering where your food comes from. Every product has a face and a story.</p>
+        <ul class="feature-list">
+          <li>Shop your local area — filter by distance, category, or vendor</li>
+          <li>Subscribe to a curated Local Harvest Box — we do the curation</li>
+          <li>Know exactly who grew, baked, or made what you're eating</li>
+          <li>Discover products you'd never find at a grocery store</li>
+          <li>Support local producers who need you more than Amazon does</li>
+          <li>Florida cottage food laws applied automatically — you shop with confidence</li>
+        </ul>
+        <a href="#waitlist" class="btn-primary" style="display:inline-block; font-size:14px;" onclick="setTab('consumer')">Join the Waitlist →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section style="background: var(--cream); text-align: center;">
+  <div class="container">
+    <span class="section-label">The Why</span>
+    <h2 class="section-title">You know who grew this.<br/>That's the whole point.</h2>
+    <p class="section-sub" style="margin: 0 auto 0;">The farmers market only runs on Saturday morning. It only covers the people who can show up. And the people selling there — the ones who've been growing the same heirloom tomatoes for 20 years, who make their grandmother's hot sauce in their kitchen — they have no way to reach you the other six days of the week. HarvestHub changes that.</p>
+
+    <div class="story-card">
+      <p class="story-text">I've been selling at my local market for eight years. I'd sell out by 10am and spend the rest of the morning turning people away. I needed a way to reach the people I missed — and a platform that actually understood how cottage food law works in Florida.</p>
+      <div class="story-author">
+        <div class="story-avatar">👩‍🌾</div>
+        <div>
+          <div class="story-name">Maria T.</div>
+          <div class="story-meta">Homesteader · Gainesville, FL · Hot sauce, preserves, dried herbs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist" id="waitlist">
+  <div class="container" style="text-align: center;">
+    <span class="section-label">Early Access</span>
+    <h2 class="section-title">Be first on the Hub.</h2>
+    <p class="section-sub" style="margin: 0 auto 0;">We're launching in Florida in 2026. Join the waitlist as a vendor or shopper — first access, no spam, unsubscribe anytime.</p>
+
+    <div class="form-tabs">
+      <button class="form-tab active" onclick="setTab('consumer')" id="tab-consumer">I want to shop</button>
+      <button class="form-tab" onclick="setTab('vendor')" id="tab-vendor">I want to sell</button>
+    </div>
+
+    <div id="success-msg" class="success-msg">
+      <span class="success-icon">🌿</span>
+      <h3>You're on the list.</h3>
+      <p>We'll be in touch before launch. In the meantime — tell a local farmer about us.</p>
+    </div>
+
+    <!-- CONSUMER FORM -->
+    <form class="waitlist-form visible" id="form-consumer" onsubmit="handleSubmit(event, 'consumer')">
+      <input type="text" class="form-input" placeholder="Your first name" name="name" required />
+      <input type="email" class="form-input" placeholder="Email address" name="email" required />
+      <input type="text" class="form-input" placeholder="Your city or county in Florida" name="location" />
+      <select class="form-input form-select" name="interest">
+        <option value="" disabled selected>What interests you most?</option>
+        <option>Fresh produce &amp; eggs</option>
+        <option>Artisan baked goods</option>
+        <option>Honey, jams &amp; preserves</option>
+        <option>Wellness products (soaps, balms)</option>
+        <option>The weekly Harvest Box subscription</option>
+        <option>All of the above</option>
+      </select>
+      <button type="submit" class="btn-submit">Join the Waitlist →</button>
+      <p class="form-note">No credit card. No spam. Just first access when we launch.</p>
+    </form>
+
+    <!-- VENDOR FORM -->
+    <form class="waitlist-form" id="form-vendor" onsubmit="handleSubmit(event, 'vendor')">
+      <input type="text" class="form-input" placeholder="Your name" name="name" required />
+      <input type="email" class="form-input" placeholder="Business email" name="email" required />
+      <input type="text" class="form-input" placeholder="Farm or business name" name="business" />
+      <input type="text" class="form-input" placeholder="City or county in Florida" name="location" />
+      <select class="form-input form-select" name="category">
+        <option value="" disabled selected>What do you produce?</option>
+        <option>Baked goods (cottage food)</option>
+        <option>Honey &amp; bee products</option>
+        <option>Jams, pickles &amp; preserves</option>
+        <option>Fresh produce &amp; vegetables</option>
+        <option>Eggs &amp; dairy</option>
+        <option>Meat &amp; poultry</option>
+        <option>Wellness products (soaps, balms, etc.)</option>
+        <option>Artisan pasta, sauces, dry goods</option>
+        <option>Multiple categories</option>
+      </select>
+      <button type="submit" class="btn-submit">Apply as a Vendor →</button>
+      <p class="form-note">Free to apply. We review every vendor for quality and compliance.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Harvest<span>Hub</span></div>
+  <p>
+    Real food. Real people. Real local.<br/>
+    Florida-first. Launching 2026.<br/><br/>
+    <a href="mailto:hello@harvesthub.co">hello@harvesthub.co</a>
+  </p>
+</footer>
+
+<script>
+  function setTab(tab) {
+    document.getElementById('tab-consumer').classList.toggle('active', tab === 'consumer');
+    document.getElementById('tab-vendor').classList.toggle('active', tab === 'vendor');
+    document.getElementById('form-consumer').classList.toggle('visible', tab === 'consumer');
+    document.getElementById('form-vendor').classList.toggle('visible', tab === 'vendor');
+    const el = document.getElementById('waitlist');
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 50);
+  }
+
+  function handleSubmit(e, type) {
+    e.preventDefault();
+    // TODO: replace action with Formspree endpoint or backend
+    // For now, shows success message
+    document.getElementById('form-consumer').style.display = 'none';
+    document.getElementById('form-vendor').style.display = 'none';
+    document.querySelector('.form-tabs').style.display = 'none';
+    const msg = document.getElementById('success-msg');
+    msg.style.display = 'block';
+
+    // In production: POST form data to Formspree or your backend
+    // fetch('https://formspree.io/f/YOUR_ID', { method: 'POST', body: new FormData(e.target) });
+  }
+</script>
+</body>
+</html>
